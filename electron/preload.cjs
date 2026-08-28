@@ -1,0 +1,25 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('api', {
+  login: (payload) => ipcRenderer.invoke('auth:login', payload),
+  getSession: () => ipcRenderer.invoke('app:getSession'),
+  logout: () => ipcRenderer.invoke('app:logout'),
+  lookups: () => ipcRenderer.invoke('lookups:list'),
+  dashboard: () => ipcRenderer.invoke('dashboard:get'),
+  saveCategory: (payload) => ipcRenderer.invoke('inventory:categorySave', payload),
+  saveGauge: (payload) => ipcRenderer.invoke('inventory:gaugeSave', payload),
+  saveProduct: (payload) => ipcRenderer.invoke('inventory:productSave', payload),
+  saveCustomer: (payload) => ipcRenderer.invoke('sales:customerSave', payload),
+  saveSupplier: (payload) => ipcRenderer.invoke('purchases:supplierSave', payload),
+  savePurchase: (payload) => ipcRenderer.invoke('purchases:save', payload),
+  saveSale: (payload) => ipcRenderer.invoke('sales:save', payload),
+  saveCustomerPayment: (payload) => ipcRenderer.invoke('payments:customerSave', payload),
+  saveSupplierPayment: (payload) => ipcRenderer.invoke('payments:supplierSave', payload),
+  saveAdjustment: (payload) => ipcRenderer.invoke('inventory:adjustSave', payload),
+  reports: (payload) => ipcRenderer.invoke('reports:get', payload),
+  customerLedger: (customerId) => ipcRenderer.invoke('ledger:customer', customerId),
+  supplierLedger: (supplierId) => ipcRenderer.invoke('ledger:supplier', supplierId),
+  backupCreate: () => ipcRenderer.invoke('backup:create'),
+  backupRestore: (filePath) => ipcRenderer.invoke('backup:restore', filePath),
+  dialogBackup: () => ipcRenderer.invoke('dialog:openBackup'),
+});

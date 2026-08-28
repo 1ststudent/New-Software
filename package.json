@@ -1,0 +1,29 @@
+{
+  "name": "iron-steel-wholesale-pos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Iron & Steel wholesale inventory, POS, accounting, and reporting desktop app",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build",
+    "start": "electron .",
+    "test:scenario": "node electron/qa-scenario.cjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "sql.js": "^1.13.0",
+    "dayjs": "^1.11.13",
+    "decimal.js": "^10.4.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^9.2.1",
+    "electron": "^37.2.3",
+    "vite": "^7.1.3",
+    "wait-on": "^8.0.5"
+  }
+}
